@@ -48,7 +48,12 @@ router.get('/check', authenticate, asyncHandler(async (req: AuthenticatedRequest
 }));
 
 router.post('/', authenticate, asyncHandler(async (req: AuthenticatedRequest, res: Response) => {
-  const data = createFavoriteSchema.parse(req.body);
+  const data = createFavoriteSchema.parse(req.body) as {
+    stopId: string;
+    lineCode: string;
+    direction: string;
+    customName?: string;
+  };
 
   // Check if already exists
   const exists = await isFavorite(req.user!.userId, data.stopId, data.lineCode, data.direction);

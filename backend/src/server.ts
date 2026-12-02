@@ -1,9 +1,9 @@
-import express from 'express';
-import cors from 'cors';
-import helmet from 'helmet';
-import compression from 'compression';
-import cookieParser from 'cookie-parser';
-import rateLimit from 'express-rate-limit';
+import * as express from 'express';
+import * as cors from 'cors';
+import * as helmet from 'helmet';
+import * as compression from 'compression';
+import * as cookieParser from 'cookie-parser';
+import * as rateLimit from 'express-rate-limit';
 import { config } from './config';
 import { runMigrations, getDatabase, closeDatabase } from './db/database';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler';
@@ -12,11 +12,9 @@ import stopsRoutes from './routes/stops';
 import scheduleRoutes from './routes/schedule';
 import favoritesRoutes from './routes/favorites';
 import bulletinsRoutes from './routes/bulletins';
-import { syncGTFS } from './services/gtfsSync';
-import { syncBulletins } from './services/bulletins';
-import cron from 'node-cron';
-import pino from 'pino';
-import pinoHttp from 'pino-http';
+import * as cron from 'node-cron';
+import * as pino from 'pino';
+import * as pinoHttp from 'pino-http';
 
 const logger = pino({ name: 'server', level: config.logLevel });
 

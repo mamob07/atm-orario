@@ -1,21 +1,20 @@
 import Database from 'better-sqlite3';
 import { mkdirSync } from 'fs';
 import { dirname, resolve } from 'path';
-import { fileURLToPath } from 'url';
 import { config } from '../config';
 import pino from 'pino';
 
 const logger = pino({ name: 'database' });
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+// Use process.cwd() for the project root, then resolve to data directory
+const PROJECT_ROOT = process.cwd();
 
 let db: Database.Database | null = null;
 
 export function getDatabase(): Database.Database {
   if (db) return db;
 
-  const dbPath = resolve(__dirname, '../../', config.db.path);
+  const dbPath = resolve(PROJECT_ROOT, config.db.path);
   mkdirSync(dirname(dbPath), { recursive: true });
 
   db = new Database(dbPath);

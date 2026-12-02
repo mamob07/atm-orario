@@ -67,7 +67,8 @@ async function downloadGTFS(): Promise<Buffer> {
 
   // Check if it's HTML (dataset page) or ZIP
   const contentType = response.headers['content-type'];
-  if (contentType?.includes('text/html')) {
+  const contentTypeStr = Array.isArray(contentType) ? contentType[0] : contentType;
+  if (contentTypeStr?.includes('text/html')) {
     // Parse HTML to find GTFS download link
     const html = response.data.toString('utf-8');
     const zipUrlMatch = html.match(/href="([^"]*\.zip)"/i);
@@ -324,7 +325,7 @@ export async function syncGTFS(): Promise<SyncResult> {
 }
 
 // For manual testing
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && process.argv[1].endsWith('gtfsSync.ts')) {
   syncGTFS().then(result => {
     console.log('Sync result:', result);
     process.exit(result.status === 'failed' ? 1 : 0);
