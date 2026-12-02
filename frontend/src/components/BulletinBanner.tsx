@@ -64,34 +64,37 @@ export function BulletinBanner() {
       <div className="mx-auto max-w-7xl">
         {expanded ? (
           <div className="space-y-2">
-            {activeBulletins.map((bulletin) => (
-              <div
-                key={bulletin.id}
-                className={`border rounded-xl p-3 ${severityColors[bulletin.severity]}`}
-              >
-                <div className="flex items-start gap-3">
-                  <severityIcons[bulletin.severity] className={`h-5 w-5 flex-shrink-0 mt-0.5 ${severityTextColors[bulletin.severity]}`} aria-hidden="true" />
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between">
-                      <h4 className="font-medium">{bulletin.title}</h4>
-                      <button
-                        onClick={() => setDismissedIds(prev => new Set(prev).add(bulletin.id))}
-                        className="p-1 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
-                        aria-label="Nascondi questo avviso"
-                      >
-                        <X className="h-4 w-4" />
-                      </button>
+            {activeBulletins.map((bulletin) => {
+              const SeverityIcon = severityIcons[bulletin.severity];
+              return (
+                <div
+                  key={bulletin.id}
+                  className={`border rounded-xl p-3 ${severityColors[bulletin.severity]}`}
+                >
+                  <div className="flex items-start gap-3">
+                    <SeverityIcon className={`h-5 w-5 flex-shrink-0 mt-0.5 ${severityTextColors[bulletin.severity]}`} aria-hidden="true" />
+                    <div className="flex-1">
+                      <div className="flex items-center justify-between">
+                        <h4 className="font-medium">{bulletin.title}</h4>
+                        <button
+                          onClick={() => setDismissedIds(prev => new Set(prev).add(bulletin.id))}
+                          className="p-1 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
+                          aria-label="Nascondi questo avviso"
+                        >
+                          <X className="h-4 w-4" />
+                        </button>
+                      </div>
+                      {bulletin.description && (
+                        <p className="text-sm mt-1">{bulletin.description}</p>
+                      )}
+                      <p className="text-xs mt-2 opacity-80">
+                        Valido dal {format(new Date(bulletin.publicationDate), 'dd/MM/yyyy', { locale: it })} al {format(new Date(bulletin.expirationDate), 'dd/MM/yyyy', { locale: it })}
+                      </p>
                     </div>
-                    {bulletin.description && (
-                      <p className="text-sm mt-1">{bulletin.description}</p>
-                    )}
-                    <p className="text-xs mt-2 opacity-80">
-                      Valido dal {format(new Date(bulletin.publicationDate), 'dd/MM/yyyy', { locale: it })} al {format(new Date(bulletin.expirationDate), 'dd/MM/yyyy', { locale: it })}
-                    </p>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
 
             <button
               onClick={() => setExpanded(false)}
@@ -107,7 +110,10 @@ export function BulletinBanner() {
               onClick={() => setExpanded(true)}
               className="w-full p-3 flex items-center gap-3 text-left"
             >
-              <severityIcons[activeBulletins[0].severity] className={`h-5 w-5 flex-shrink-0 ${severityTextColors[activeBulletins[0].severity]}`} aria-hidden="true" />
+              {(() => {
+                const SeverityIcon = severityIcons[activeBulletins[0].severity];
+                return <SeverityIcon className={`h-5 w-5 flex-shrink-0 ${severityTextColors[activeBulletins[0].severity]}`} aria-hidden="true" />;
+              })()}
               <div className="flex-1 text-left">
                 <p className="font-medium truncate">{activeBulletins[0].title}</p>
                 {activeBulletins.length > 1 && (

@@ -191,17 +191,19 @@ export function StopSearch({ isOpen, onClose, onSelectStop, initialQuery = '' }:
                   <h4 className="text-sm font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                     Linee disponibili
                   </h4>
-                  {stopLines?.lines.map((line) => (
-                    <button
-                      key={`${line.lineCode}-${line.direction}`}
-                      onClick={() => handleLineClick(line)}
-                      className={`
-                        w-full flex items-center gap-3 p-3 rounded-xl border transition-all
-                        ${selectedLine?.lineCode === line.lineCode && selectedLine?.direction === line.direction
-                          ? 'border-atm-blue-500 bg-atm-blue-50 dark:bg-atm-blue-900/20'
-                          : 'border-gray-200 dark:border-gray-700 hover:border-atm-blue-200 dark:hover:border-atm-blue-800'
-                      }`
-                    >
+                  {stopLines?.lines.map((line) => {
+                    const isSelected = selectedLine?.lineCode === line.lineCode && selectedLine?.direction === line.direction;
+                    const lineClassName = `w-full flex items-center gap-3 p-3 rounded-xl border transition-all ${
+                      isSelected
+                        ? 'border-atm-blue-500 bg-atm-blue-50 dark:bg-atm-blue-900/20'
+                        : 'border-gray-200 dark:border-gray-700 hover:border-atm-blue-200 dark:hover:border-atm-blue-800'
+                    }`;
+                    return (
+                      <button
+                        key={`${line.lineCode}-${line.direction}`}
+                        onClick={() => handleLineClick(line)}
+                        className={lineClassName}
+                      >
                       <span className={`line-badge ${getLineTypeColor(line.type)}`}>
                         {line.lineCode}
                       </span>
@@ -210,8 +212,9 @@ export function StopSearch({ isOpen, onClose, onSelectStop, initialQuery = '' }:
                         <p className="text-sm text-gray-500 dark:text-gray-400">{line.directionName}</p>
                       </div>
                       <ChevronRight className="h-5 w-5 text-gray-400" aria-hidden="true" />
-                    </button>
-                  ))}
+                      </button>
+                    );
+                  })}
                 </div>
               )}
             </div>
@@ -243,27 +246,29 @@ export function StopSearch({ isOpen, onClose, onSelectStop, initialQuery = '' }:
                   </h4>
                   {stopLines.lines
                     .filter(l => l.lineCode === selectedLine.lineCode)
-                    .map((line) => (
-                      <button
-                        key={line.direction}
-                        onClick={() => handleDirectionClick(line.direction)}
-                        className={`
-                          w-full flex items-center justify-between p-3 rounded-xl border transition-all
-                          ${selectedDirection === line.direction
-                            ? 'border-atm-blue-500 bg-atm-blue-50 dark:bg-atm-blue-900/20'
-                            : 'border-gray-200 dark:border-gray-700 hover:border-atm-blue-200 dark:hover:border-atm-blue-800'
-                        }`
-                      >
+                    .map((line) => {
+                      const isDirSelected = selectedDirection === line.direction;
+                      const dirClassName = `w-full flex items-center justify-between p-3 rounded-xl border transition-all ${
+                        isDirSelected
+                          ? 'border-atm-blue-500 bg-atm-blue-50 dark:bg-atm-blue-900/20'
+                          : 'border-gray-200 dark:border-gray-700 hover:border-atm-blue-200 dark:hover:border-atm-blue-800'
+                      }`;
+                      return (
+                        <button
+                          key={line.direction}
+                          onClick={() => handleDirectionClick(line.direction)}
+                          className={dirClassName}
+                        >
                         <div className="flex items-center gap-2">
                           <Clock className="h-5 w-5 text-gray-400" aria-hidden="true" />
                           <span className="font-medium text-gray-900 dark:text-white">{line.directionName}</span>
                         </div>
-                        {selectedDirection === line.direction && (
+                        {isDirSelected && (
                           <svg className="h-5 w-5 text-atm-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
                         )}
                       </button>
-                    ))
-                  )}
+                    );
+                  })}
                 </div>
               )}
 
