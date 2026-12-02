@@ -7,7 +7,6 @@ set -e
 DOMAIN="atm-orario.matteomobilio.eu.org"
 EMAIL="admin@matteomobilio.eu.org"
 WEBROOT="/var/www/certbot"
-NGINX_CONTAINER="atm-nginx"
 
 echo "🔐 Checking SSL certificate for $DOMAIN..."
 
@@ -21,8 +20,8 @@ if ! openssl x509 -checkend 2592000 -noout -in "/etc/letsencrypt/live/$DOMAIN/fu
     if [ $? -eq 0 ]; then
         echo "✅ Certificate renewed"
 
-        # Reload nginx
-        docker exec "$NGINX_CONTAINER" nginx -s reload
+        # Reload nginx (external nginx on VPS)
+        systemctl reload nginx
         echo "🔄 Nginx reloaded"
     else
         echo "❌ Certificate renewal failed!"

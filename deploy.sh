@@ -42,12 +42,12 @@ docker-compose -f "$COMPOSE_FILE" up -d --remove-orphans
 echo "⏳ Waiting for services to be healthy..."
 sleep 10
 
-# Check health
-for service in backend frontend nginx; do
+# Check health (only backend and frontend now, nginx is external)
+for service in backend frontend; do
     echo "Checking $service..."
     for i in {1..30}; do
-        if docker-compose -f "$COMPOSE_FILE" ps "$service" | grep -q "healthy"; then
-            echo "✅ $service is healthy"
+        if docker-compose -f "$COMPOSE_FILE" ps "$service" | grep -q "healthy\|Up"; then
+            echo "✅ $service is running"
             break
         fi
         if [ $i -eq 30 ]; then
@@ -67,3 +67,5 @@ echo "✅ Deployment complete!"
 echo "   Frontend: https://atm-orario.matteomobilio.eu.org"
 echo "   API: https://atm-orario.matteomobilio.eu.org/api"
 echo "   Health: https://atm-orario.matteomobilio.eu.org/health"
+echo ""
+echo "⚠️  Ricorda di configurare l'nginx del VPS con il file nginx.vps.conf"

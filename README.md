@@ -80,7 +80,7 @@ Web app per consultare gli orari di passaggio di bus, tram e metro ATM di Milano
 
 ### Infrastructure
 - **Container**: Docker + Docker Compose
-- **Reverse Proxy**: Nginx (SSL, rate limiting, caching)
+- **Reverse Proxy**: Nginx esterno sulla VPS (SSL, rate limiting, caching)
 - **SSL**: Let's Encrypt (certbot)
 - **Process Manager**: dumb-init
 
@@ -153,8 +153,37 @@ curl https://atm-orario.matteomobilio.eu.org/health
 # Logs
 docker-compose logs -f backend
 docker-compose logs -f frontend
-docker-compose logs -f nginx
 ```
+
+### Configurazione Nginx VPS (Reverse Proxy Esterno)
+
+Poiché nginx gira già sulla VPS per altri servizi, usa la configurazione in `nginx.vps.conf`:
+
+```bash
+# 1. Copia la configurazione
+sudo cp nginx.vps.conf /etc/nginx/sites-available/atm-orario.matteomobilio.eu.org
+
+# 2. Adatta i percorsi SSL nel file se diversi dai default Let's Encrypt
+#    ssl_certificate /etc/letsencrypt/live/atm-orario.matteomobilio.eu.org/fullchain.pem;
+#    ssl_certificate_key /etc/letsencrypt/live/atm-orario.matteomobilio.eu.org/privkey.pem;
+
+# 3. Abilita il sito
+sudo ln -sf /etc/nginx/sites-available/atm-orario.matteomobilio.eu.org /etc/nginx/sites-enabled/
+
+# 4. Verifica configurazione
+sudo nginx -t
+
+# 5. Ricarica nginx
+sudo systemctl reload nginx
+```
+
+**Il file `nginx.vps.conf` configura:**
+- Upstream `atm_backend` → `127.0.0.1:4000` (backend container)
+- Upstream `atm_frontend` → `127.0.0.1:5173` (frontend container)
+- Rate limiting per API, auth e traffico generale
+- Proxy `/api/*` → backend, `/*` → frontend
+- SSL/TLS con Let's Encrypt, HSTS, security headers
+- Caching asset statici, gzip, fallback SPA
 
 ## 🔄 Operazioni Manutenzione
 
