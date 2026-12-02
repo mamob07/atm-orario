@@ -110,7 +110,7 @@
 /* PWA specific */
 @media (display-mode: standalone) {
   body {
-    @apply pb-safe;
+    padding-bottom: env(safe-area-inset-bottom);
   }
 }
 
