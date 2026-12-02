@@ -25,8 +25,23 @@ const app = express();
 // Trust proxy for rate limiting behind nginx
 app.set('trust proxy', 1);
 
-// Logging
-app.use(pinoHttp({ logger }));
+// Logging - let pinoHttp create its own logger
+app.use(pinoHttp({
+  level: config.logLevel,
+  customLogLevel: (req, res, err) => {
+    if (res.statusCode >= 500 || err) return 'error';
+    if (res.statusCode >= 400) return 'warn';
+    return 'info';
+  },
+  customSuccessMessage: (req, res) => `${req.method} ${req.url} ${res.statusCode}`,
+  customErrorMessage: (req, res, err) => `${req.method} ${req.url} ${res.statusCode} - ${err?.message}`,
+}));
+
+// Attach our logger to app for use in routes
+app.use((req, res, next) => {
+  req.log = logger;
+  next();
+});
 
 // Security
 app.use(helmet({
