@@ -16,9 +16,9 @@ import favoritesRoutes from './routes/favorites';
 import bulletinsRoutes from './routes/bulletins';
 import cron from 'node-cron';
 import pino from 'pino';
-import pinoHttp from 'pino-http';
+import pinoHttp, { type HttpLogger } from 'pino-http';
 
-const logger = pino({ name: 'server', level: config.logLevel }) as pino.Logger;
+const logger = pino({ name: 'server', level: config.logLevel });
 
 const app = express();
 
@@ -26,7 +26,7 @@ const app = express();
 app.set('trust proxy', 1);
 
 // Logging
-app.use(pinoHttp({ logger }));
+app.use(pinoHttp({ logger: logger as HttpLogger }));
 
 // Security
 app.use(helmet({
