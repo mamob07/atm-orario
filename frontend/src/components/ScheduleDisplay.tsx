@@ -247,7 +247,7 @@ export function ScheduleDisplay({ schedule, onRefresh }: ScheduleDisplayProps) {
   );
 }
 
-function PassageRow({ passage, isNext, index }: { passage: Passage; isNext: boolean; index: number }) {
+function PassageRow({ passage, isNext }: { passage: Passage; isNext: boolean }) {
   const now = new Date();
   const [hours, minutes] = passage.time.split(':').map(Number);
   const passageDate = new Date(now);
@@ -347,7 +347,7 @@ function BulletinList({ bulletins }: { bulletins: Bulletin[] }) {
 function useMergedPassages(
   theoretical: Passage[],
   realtime: Passage[],
-  waitTime: number | null
+  _waitTime: number | null
 ): Passage[] {
   // For now, return realtime if available, otherwise theoretical
   // In a real implementation, you'd merge them intelligently

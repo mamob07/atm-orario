@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Share2, Heart, MapPin } from 'lucide-react';
+import { ArrowLeft, Heart, MapPin } from 'lucide-react';
 import { api } from '../services/api';
 import { ScheduleDisplay } from '../components/ScheduleDisplay';
 import { StopSearch } from '../components/StopSearch';
@@ -18,7 +18,6 @@ export function Schedule() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [shareOpen, setShareOpen] = useState(false);
 
   const fav = schedule ? isFavorite(stopId!, lineCode!, direction!) : false;
 
@@ -60,25 +59,6 @@ export function Schedule() {
     } catch {
       // Error handled in context
     }
-  };
-
-  const handleShare = async () => {
-    if (!schedule) return;
-
-    const url = window.location.href;
-    const text = `${schedule.line.lineCode} - ${schedule.stop.stopName} (${schedule.route?.directionName || direction})`;
-
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: 'ATM Orario', text, url });
-      } catch {
-        // User cancelled
-      }
-    } else {
-      await navigator.clipboard.writeText(url);
-      toast.success('Link copiato negli appunti');
-    }
-    setShareOpen(false);
   };
 
   const goBack = () => {
@@ -127,9 +107,6 @@ export function Schedule() {
               <p className="text-sm text-gray-500 dark:text-gray-400">{schedule.route?.directionName || direction}</p>
             </div>
             <div className="flex items-center gap-2">
-              <button onClick={handleShare} className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" aria-label="Condividi">
-                <Share2 className="h-5 w-5" />
-              </button>
               {isAuthenticated && (
                 <button onClick={handleAddFavorite} className={`p-2 rounded-lg transition-colors ${fav ? 'text-atm-orange-500' : 'hover:bg-gray-100 dark:hover:bg-gray-800'}`} aria-label={fav ? 'Nei preferiti' : 'Aggiungi ai preferiti'}>
                   {fav ? <Heart className="h-5 w-5 fill-current" /> : <Heart className="h-5 w-5" />}
