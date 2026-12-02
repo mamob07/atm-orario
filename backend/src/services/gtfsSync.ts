@@ -67,7 +67,7 @@ async function downloadGTFS(): Promise<Buffer> {
 
   // Check if it's HTML (dataset page) or ZIP
   const contentType = response.headers['content-type'];
-  const contentTypeStr = Array.isArray(contentType) ? contentType[0] : contentType;
+  const contentTypeStr = Array.isArray(contentType) ? contentType[0] : (contentType ?? '');
   if (contentTypeStr?.includes('text/html')) {
     // Parse HTML to find GTFS download link
     const html = response.data.toString('utf-8');

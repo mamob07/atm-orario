@@ -39,7 +39,7 @@ function generateAccessToken(payload: Omit<TokenPayload, 'type'>): string {
   return jwt.sign(
     { ...payload, type: 'access' },
     config.jwt.secret,
-    { expiresIn: config.jwt.accessExpiry }
+    { expiresIn: config.jwt.accessExpiry as jwt.SignOptions['expiresIn'] }
   );
 }
 
@@ -47,7 +47,7 @@ function generateRefreshToken(payload: Omit<TokenPayload, 'type'>): string {
   return jwt.sign(
     { ...payload, type: 'refresh' },
     config.jwt.refreshSecret,
-    { expiresIn: config.jwt.refreshExpiry }
+    { expiresIn: config.jwt.refreshExpiry as jwt.SignOptions['expiresIn'] }
   );
 }
 

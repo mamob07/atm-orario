@@ -51,11 +51,20 @@ router.get('/search', asyncHandler(async (req: AuthenticatedRequest, res: Respon
   });
 }));
 
+interface StopRow {
+  stop_id: string;
+  stop_name: string;
+  stop_lat: number | null;
+  stop_lon: number | null;
+  location_type: number;
+  parent_station: string | null;
+}
+
 router.get('/:stopId', asyncHandler(async (req: AuthenticatedRequest, res: Response) => {
   const { stopId } = req.params;
   const db = getDatabase();
 
-  const stop = db.prepare('SELECT * FROM stops WHERE stop_id = ?').get(stopId);
+  const stop = db.prepare('SELECT * FROM stops WHERE stop_id = ?').get(stopId) as StopRow | undefined;
   if (!stop) {
     throw new NotFoundError('Stop');
   }
