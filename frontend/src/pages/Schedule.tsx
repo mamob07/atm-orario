@@ -18,6 +18,7 @@ export function Schedule() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
 
   const fav = schedule ? isFavorite(stopId!, lineCode!, direction!) : false;
 

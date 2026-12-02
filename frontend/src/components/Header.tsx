@@ -6,7 +6,7 @@ import { useFavorites } from '../context/FavoritesContext';
 import toast from 'react-hot-toast';
 
 export function Header() {
-  const { user, isAuthenticated, logout, isLoading } = useAuth();
+  const { user, isAuthenticated, logout } = useAuth();
   const { favorites, isLoading: favLoading } = useFavorites();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

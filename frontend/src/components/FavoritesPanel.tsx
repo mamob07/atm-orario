@@ -236,7 +236,7 @@ function FavoriteItem({
               <input
                 type="text"
                 value={editName}
-                onChange={(e) => onSave(favorite.id)}
+                onChange={() => onSave(favorite.id)}
                 onKeyDown={(e) => e.key === 'Enter' ? onSave(favorite.id) : e.key === 'Escape' && onCancel()}
                 onBlur={onCancel}
                 autoFocus

@@ -3,6 +3,7 @@ import { User, Lock, Bell, Moon, Sun, Download, Trash2, LogOut, Shield, Database
 import { useAuth } from '../context/AuthContext';
 import { useFavorites } from '../context/FavoritesContext';
 import toast from 'react-hot-toast';
+import { format } from 'date-fns';
 
 export function Settings() {
   const { user, updateProfile, changePassword, logout, refreshUser, isAuthenticated } = useAuth();

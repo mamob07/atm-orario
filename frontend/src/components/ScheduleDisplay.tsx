@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Clock, MapPin, ChevronDown, ChevronUp, Download, RefreshCw, AlertTriangle, AlertCircle, Info } from 'lucide-react';
 import { useRealtimeSchedule } from '../hooks/useRealtime';
-import type { Passage, ScheduleResponse, Bulletin, BookletUrl } from '../types';
-import { format } from 'date-fns';
+import type { Passage, ScheduleResponse, Bulletin } from '../types';
+import { format, isBefore } from 'date-fns';
 import { it } from 'date-fns/locale';
 import toast from 'react-hot-toast';
 
@@ -174,9 +174,9 @@ export function ScheduleDisplay({ schedule, onRefresh }: ScheduleDisplayProps) {
             Aggiorna
           </button>
 
-          {pdfUrls.length > 0 && (
+          {schedule.pdfBooklet.length > 0 && (
             <div className="flex items-center gap-2">
-              {pdfUrls.map((pdf) => (
+              {schedule.pdfBooklet.map((pdf) => (
                 <button
                   key={pdf.url}
                   onClick={() => handleDownloadPdf(pdf.url, pdf.name)}
