@@ -61,7 +61,7 @@ done
 
 # Run database migrations
 echo "🗄️ Running database migrations..."
-docker-compose -f "$COMPOSE_FILE" exec -T backend npx tsx src/db/migrate.ts
+docker-compose -f "$COMPOSE_FILE" exec -T backend node dist/db/migrate.js
 
 echo "✅ Deployment complete!"
 echo "   Frontend: https://atm-orario.matteomobilio.eu.org"
