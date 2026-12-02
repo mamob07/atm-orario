@@ -39,7 +39,7 @@ app.use(pinoHttp({
 
 // Attach our logger to app for use in routes
 app.use((req, res, next) => {
-  req.log = logger;
+  req.log = logger as any;
   next();
 });
 
