@@ -221,7 +221,6 @@ export function ScheduleDisplay({ schedule, onRefresh }: ScheduleDisplayProps) {
                 key={`${passage.time}-${index}`}
                 passage={passage}
                 isNext={passage === nextPassage}
-                index={index}
               />
             ))
           )}
