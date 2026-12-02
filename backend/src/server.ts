@@ -18,7 +18,7 @@ import cron from 'node-cron';
 import pino from 'pino';
 import pinoHttp from 'pino-http';
 
-const logger = pino({ name: 'server', level: config.logLevel });
+const logger = pino({ name: 'server', level: config.logLevel }) as pino.Logger;
 
 const app = express();
 
@@ -119,7 +119,7 @@ function startCronJobs(): void {
 
   // Clean up expired tokens daily at 03:00
   cron.schedule('0 3 * * *', async () => {
-    const { cleanupBlacklistedTokens } = await import('./services/auth');
+    const { cleanupBlacklistedTokens } = await import('./services/auth.js');
     try {
       const cleaned = await cleanupBlacklistedTokens();
       logger.info({ cleaned }, 'Cleaned up expired tokens');
