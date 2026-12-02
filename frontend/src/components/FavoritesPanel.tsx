@@ -1,14 +1,11 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { X, Heart, GripVertical, Clock, MapPin, Trash2, Edit2, Bell } from 'lucide-react';
+import { X, Heart, GripVertical, Clock, MapPin, Trash2, Edit2 } from 'lucide-react';
 import { useFavorites } from '../context/FavoritesContext';
-import { api } from '../services/api';
-import type { Passage } from '../types';
-import { format } from 'date-fns';
-import toast from 'react-hot-toast';
+import type { Favorite, Passage } from '../types';
 
 export function FavoritesPanel() {
-  const { favorites, isLoading, removeFavorite, updateFavorite, loadFavorites } = useFavorites();
+  const { favorites, isLoading, removeFavorite, updateFavorite } = useFavorites();
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -21,14 +18,12 @@ export function FavoritesPanel() {
     }
   }, [favorites.length]);
 
-  const handleNavigate = (fav: typeof favorites[0]) => {
+  const handleNavigate = (fav: Favorite) => {
     navigate(`/schedule/${fav.stopId}/${fav.lineCode}/${fav.direction}`);
     if (window.innerWidth < 768) setIsOpen(false);
   };
 
-  const handleRemove = async (id: number, e: React.MouseEvent) => {
-    e.stopPropagation();
-    e.preventDefault();
+  const handleRemove = async (id: number) => {
     try {
       await removeFavorite(id);
     } catch {
@@ -36,7 +31,7 @@ export function FavoritesPanel() {
     }
   };
 
-  const startEdit = (fav: typeof favorites[0]) => {
+  const startEdit = (fav: Favorite) => {
     setEditingId(fav.id);
     setEditName(fav.customName || '');
   };
@@ -176,14 +171,14 @@ export function FavoritesPanel() {
 }
 
 interface FavoriteItemProps {
-  favorite: typeof favorites[0];
+  favorite: Favorite;
   editingId: number | null;
   editName: string;
-  onEdit: (fav: typeof favorites[0]) => void;
+  onEdit: (fav: Favorite) => void;
   onSave: (id: number) => void;
   onCancel: () => void;
-  onRemove: (id: number, e: React.MouseEvent) => void;
-  onNavigate: (fav: typeof favorites[0]) => void;
+  onRemove: (id: number) => void;
+  onNavigate: (fav: Favorite) => void;
   getNextPassage: (passages: Passage[]) => Passage | null;
 }
 
@@ -320,7 +315,7 @@ function FavoriteItem({
               <Edit2 className="h-5 w-5" />
             </button>
             <button
-              onClick={(e) => onRemove(favorite.id, e)}
+              onClick={(e) => { e.stopPropagation(); onRemove(favorite.id); }}
               className="p-1.5 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
               aria-label="Rimuovi dai preferiti"
             >

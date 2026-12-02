@@ -29,7 +29,7 @@ export function useRealtimeSchedule({
   const [waitTime, setWaitTime] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const isMountedRef = useRef(true);
 
   const fetchSchedule = useCallback(async () => {
@@ -81,7 +81,7 @@ export function useRealtimeSchedule({
 }
 
 export function usePolling(callback: () => Promise<void>, interval: number, enabled = true) {
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
     if (!enabled) return;

@@ -1,13 +1,12 @@
 import { useState } from 'react';
-import { User, Mail, Lock, Bell, Moon, Sun, Download, Trash2, LogOut, Shield, Database } from 'lucide-react';
+import { User, Lock, Bell, Moon, Sun, Download, Trash2, LogOut, Shield, Database } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useFavorites } from '../context/FavoritesContext';
 import toast from 'react-hot-toast';
-import { format } from 'date-fns';
 
 export function Settings() {
   const { user, updateProfile, changePassword, logout, refreshUser, isAuthenticated } = useAuth();
-  const { favorites, loadFavorites } = useFavorites();
+  const { favorites } = useFavorites();
   const [activeTab, setActiveTab] = useState<'profile' | 'notifications' | 'data' | 'about'>('profile');
   const [darkMode, setDarkMode] = useState(false);
   const [notifications, setNotifications] = useState({

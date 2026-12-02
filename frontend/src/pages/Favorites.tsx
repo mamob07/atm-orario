@@ -1,15 +1,12 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Heart, Trash2, Edit2, GripVertical, Clock, MapPin, X, ChevronRight } from 'lucide-react';
+import { Heart, Trash2, Edit2, GripVertical, Clock, MapPin, X } from 'lucide-react';
 import { useFavorites } from '../context/FavoritesContext';
 import { useAuth } from '../context/AuthContext';
 import type { Favorite } from '../types';
-import toast from 'react-hot-toast';
-import { format } from 'date-fns';
-import { it } from 'date-fns/locale';
 
 export function Favorites() {
-  const { favorites, isLoading, removeFavorite, updateFavorite, reorderFavorites, loadFavorites } = useFavorites();
+  const { favorites, isLoading, removeFavorite, updateFavorite, reorderFavorites } = useFavorites();
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -125,14 +122,12 @@ export function Favorites() {
           </div>
         ) : (
           <ul className="space-y-3" role="list" aria-label="Elenco preferiti">
-            {favorites.map((fav, index) => (
+            {favorites.map((fav) => (
               <li key={fav.id}>
                 <FavoriteItem
                   favorite={fav}
-                  index={index}
                   editingId={editingId}
                   editName={editName}
-                  draggedId={draggedId}
                   onDragStart={handleDragStart}
                   onDragOver={handleDragOver}
                   onDrop={handleDrop}
@@ -141,6 +136,8 @@ export function Favorites() {
                   onCancel={cancelEdit}
                   onRemove={handleRemove}
                   onNavigate={handleNavigate}
+                  draggedId={draggedId}
+                  setEditName={setEditName}
                 />
               </li>
             ))}
@@ -153,7 +150,6 @@ export function Favorites() {
 
 interface FavoriteItemProps {
   favorite: Favorite;
-  index: number;
   editingId: number | null;
   editName: string;
   draggedId: number | null;
@@ -165,11 +161,11 @@ interface FavoriteItemProps {
   onCancel: () => void;
   onRemove: (id: number, e: React.MouseEvent) => void;
   onNavigate: (fav: Favorite) => void;
+  setEditName: React.Dispatch<React.SetStateAction<string>>;
 }
 
 function FavoriteItem({
   favorite,
-  index,
   editingId,
   editName,
   draggedId,
@@ -181,6 +177,7 @@ function FavoriteItem({
   onCancel,
   onRemove,
   onNavigate,
+  setEditName,
 }: FavoriteItemProps) {
   const isEditing = editingId === favorite.id;
   const isDragging = draggedId === favorite.id;

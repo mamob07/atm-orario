@@ -1,7 +1,6 @@
 import axios, { AxiosInstance, InternalAxiosRequestConfig } from 'axios';
 import type {
   Stop,
-  Line,
   ScheduleResponse,
   Favorite,
   CreateFavoriteInput,
@@ -13,7 +12,8 @@ import type {
   Bulletin,
 } from '../types';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
+// Vite injects import.meta.env at build time
+const API_BASE_URL = (import.meta as unknown as { env: { VITE_API_URL?: string } }).env.VITE_API_URL || '/api';
 
 class ApiClient {
   private client: AxiosInstance;
@@ -91,7 +91,7 @@ class ApiClient {
 
   async refreshToken(): Promise<void> {
     const response = await this.client.post('/auth/refresh');
-    const { accessToken, expiresIn } = response.data;
+    const { accessToken } = response.data;
     this.saveToken(accessToken);
   }
 

@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, User, Heart, Settings, LogOut, Bell, ChevronDown } from 'lucide-react';
+import { Menu, X, User, Heart, Settings, LogOut, ChevronDown } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useFavorites } from '../context/FavoritesContext';
-import { BulletinBanner } from './BulletinBanner';
 import toast from 'react-hot-toast';
 
 export function Header() {

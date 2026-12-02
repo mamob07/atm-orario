@@ -1,9 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Clock, MapPin, ChevronDown, ChevronUp, Download, RefreshCw, AlertTriangle, AlertCircle, Info } from 'lucide-react';
 import { useRealtimeSchedule } from '../hooks/useRealtime';
-import { api } from '../services/api';
 import type { Passage, ScheduleResponse, Bulletin, BookletUrl } from '../types';
-import { format, parse, isBefore, addMinutes } from 'date-fns';
+import { format } from 'date-fns';
 import { it } from 'date-fns/locale';
 import toast from 'react-hot-toast';
 
@@ -13,7 +12,7 @@ interface ScheduleDisplayProps {
 }
 
 export function ScheduleDisplay({ schedule, onRefresh }: ScheduleDisplayProps) {
-  const { passages, waitTime, isLoading, error, refresh } = useRealtimeSchedule({
+  const { passages, isLoading, error, refresh } = useRealtimeSchedule({
     stopId: schedule.stop.stopId,
     lineCode: schedule.line.lineCode,
     direction: schedule.direction,
@@ -22,12 +21,10 @@ export function ScheduleDisplay({ schedule, onRefresh }: ScheduleDisplayProps) {
   });
 
   const [showRoute, setShowRoute] = useState(false);
-  const [showBulletins, setShowBulletins] = useState(false);
-  const [pdfUrls, setPdfUrls] = useState<BookletUrl[]>(schedule.pdfBooklet);
   const [isDownloading, setIsDownloading] = useState<string | null>(null);
 
   // Merge real-time passages with theoretical ones
-  const mergedPassages = useMergedPassages(schedule.schedule.passages, passages, waitTime);
+  const mergedPassages = useMergedPassages(schedule.schedule.passages, passages, null);
 
   const handleDownloadPdf = async (url: string, name: string) => {
     setIsDownloading(name);

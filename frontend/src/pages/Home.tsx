@@ -8,7 +8,7 @@ import type { Favorite } from '../types';
 
 export function Home() {
   const [searchOpen, setSearchOpen] = useState(false);
-  const { favorites, isLoading } = useFavorites();
+  const { favorites } = useFavorites();
   const { isAuthenticated } = useAuth();
 
   const recentFavorites = favorites.slice(0, 4);

@@ -1,6 +1,5 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { X, Search, MapPin, ChevronRight, Clock, Heart, HeartOff } from 'lucide-react';
-import { api } from '../services/api';
 import { useFavorites } from '../context/FavoritesContext';
 import { useDebounce } from '../hooks/useDebounce';
 import type { Stop, Line, StopLinesResponse } from '../types';

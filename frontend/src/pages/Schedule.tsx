@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, RefreshCw, Share2, Heart, HeartOff, MapPin, Clock } from 'lucide-react';
+import { ArrowLeft, Share2, Heart, MapPin } from 'lucide-react';
 import { api } from '../services/api';
 import { ScheduleDisplay } from '../components/ScheduleDisplay';
 import { StopSearch } from '../components/StopSearch';
@@ -8,19 +8,16 @@ import { useFavorites } from '../context/FavoritesContext';
 import { useAuth } from '../context/AuthContext';
 import type { ScheduleResponse } from '../types';
 import toast from 'react-hot-toast';
-import { format } from 'date-fns';
-import { it } from 'date-fns/locale';
 
 export function Schedule() {
   const { stopId, lineCode, direction } = useParams<{ stopId: string; lineCode: string; direction: string }>();
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
-  const { isFavorite, addFavorite, removeFavorite } = useFavorites();
+  const { isFavorite, addFavorite } = useFavorites();
   const [schedule, setSchedule] = useState<ScheduleResponse | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [shareOpen, setShareOpen] = useState(false);
 
   const fav = schedule ? isFavorite(stopId!, lineCode!, direction!) : false;
 
@@ -55,8 +52,7 @@ export function Schedule() {
 
     try {
       if (fav) {
-        // Need to find the favorite ID first - for now just show message
-        toast.info('Usa il pannello preferiti per rimuovere');
+        toast('Usa il pannello preferiti per rimuovere', { icon: 'ℹ️' });
       } else {
         await addFavorite({ stopId, lineCode, direction });
       }
